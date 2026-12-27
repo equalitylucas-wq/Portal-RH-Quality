@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#001d93"><link rel="apple-touch-icon" href="icone-192.png">
+<link rel="icon" type="image/png" href="icone-192.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#001d93"><link rel="apple-touch-icon" href="icone-192.png">
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <title>Portal RH Quality</title>
 <style>
@@ -68,6 +68,30 @@ main.facil{max-width:760px;margin:auto;padding:16px;font-size:18px}
 #print .fepi .dados{display:grid;grid-template-columns:repeat(4,1fr);margin-top:10px;border:solid #555;border-width:1px 0 0 1px}#print .fepi .dados div{border:solid #555;border-width:0 1px 1px 0;padding:3px 7px;font-size:11px}.fepi .dados small{display:block;font-size:8px;text-transform:uppercase;color:#555}
 #print .fepi .termo{text-align:justify;font-size:10px}.fepi th,.fepi td{border-color:#555}.fepi th{background:#e6e6e6;color:#111;text-transform:uppercase;font-size:8.5px}
 .fepi th:last-child{width:45mm}#print .fepi .ass{margin-top:14mm;gap:30mm;font-size:10px}}
+#abre{display:none}
+@media screen and (max-width:760px){
+body{overflow-x:hidden;font-size:16px}
+.app{display:block}
+.app nav{position:sticky;top:0;z-index:5;width:100%;height:auto;max-height:100vh;overflow:auto;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 14px;gap:6px}
+.app nav img{width:150px;margin:0}
+.app nav #abre{display:block;background:var(--ac);color:#001d93;text-align:center}
+.app nav>:not(img):not(#abre){display:none}
+.app nav.aberto>:not(img):not(#abre){display:block;width:100%;margin:0;text-align:left}
+.app nav.aberto>button:not(#abre){padding:14px;font-size:17px}
+.app nav.aberto>small{padding:10px 4px 0}
+main,main.facil{width:100%;max-width:100%;padding:12px}main>h2{font-size:22px}
+.barra{flex-wrap:wrap;gap:8px;padding:10px 12px}.barra img{width:140px}.barra span{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.barra button{padding:8px 10px;font-size:14px}
+.box{padding:14px;overflow-wrap:anywhere}
+.box.row,.box>.row{flex-direction:column;align-items:stretch}.row>*{width:100%;flex:none!important;text-align:left}.row .foto{width:72px;align-self:flex-start}
+.box p>button,.box>button{width:100%;margin:4px 0}
+.grid,.cards{grid-template-columns:1fr}.cards{gap:8px}.card{padding:12px}.card b{font-size:26px}.grid .largo{grid-column:auto}
+input,select,textarea,button{font-size:16px;max-width:100%}
+.topo{flex-direction:column;align-items:flex-start}
+.msg{flex-wrap:wrap;gap:10px;padding:12px}.msg time{width:100%;text-align:right}
+.bloco{padding:14px;gap:12px;flex-wrap:wrap}.bloco i{font-size:28px}
+.texto{font-size:18px}.acoes button{flex:1}
+#wait{bottom:8px;right:8px}
+}
 </style></head><body><div id="wait" hidden style="position:fixed;right:16px;bottom:16px;z-index:9;background:#f7dc00;color:#001d93;padding:8px 16px;border-radius:20px;font-weight:600">Carregando…</div><div id="root"></div><div id="print"></div>
 <script>
 const API_URL="https://script.google.com/macros/s/AKfycbxtEy4t71oOxYNJgELscjptBm1DmXRrkMd4_k0QDq5isanGDCd5svRlsfI80xblmnB-/exec";
@@ -343,5 +367,10 @@ function senhas(c){
  c.insertAdjacentHTML("afterbegin",`<div class="box"><h3>🔑 Pediram nova senha (${l.length})</h3>${l.map(u=>`<p>${esc(u.nome)} <small>${dt(u.pediu)}</small> <button class="p" data-ger="${u.cpf}">Gerar senha provisória</button> <span id="g${u.cpf}"></span></p>`).join("")}<small>Confirme que foi a própria pessoa que pediu antes de enviar a senha.</small></div>`);
  liga("[data-ger]",async({ger:cpf})=>{const{senha}=await api("provisoria",{cpf}),u=data.users.find(x=>x.cpf===cpf),t=num(u.ficha?.tel||"");delete u.pediu;
   $("g"+cpf).innerHTML=`Senha: <b>${esc(senha)}</b> ${t?`<a class="ok" target="_blank" rel="noopener" href="https://wa.me/${t.length>11?t:"55"+t}?text=${encodeURIComponent("Sua senha provisória do Portal RH Quality é "+senha+". Troque ao entrar.")}">Enviar por WhatsApp</a>`:""}`})}
+// menu recolhido no celular (RH)
+const shellMob=shell;
+shell=rh=>{shellMob(rh);const n=document.querySelector(".app nav");if(!n)return;
+ n.querySelector("img").insertAdjacentHTML("afterend",'<button id="abre" aria-expanded="false">☰ Menu</button>');
+ $("abre").onclick=()=>$("abre").setAttribute("aria-expanded",n.classList.toggle("aberto"))};
 login();
 </script></body></html>
